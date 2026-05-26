@@ -1,0 +1,241 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    🏪 MiNegocio.pe - INICIO RÁPIDO
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️  PROBLEMA ACTUAL: localhost:8000 da error 504
+    CAUSA: Servidor no está corriendo O base de datos no conectada
+
+═══════════════════════════════════════════════════════════════════════════════
+                           🚀 CÓMO INICIAR TODO
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PASO 1: CONFIGURAR BASE DE DATOS                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+El proyecto usa PostgreSQL por defecto. Tienes 2 opciones:
+
+OPCIÓN A - Usar PostgreSQL:
+  1. Instalar PostgreSQL desde: https://www.postgresql.org/download/windows/
+  2. Crear base de datos: createdb minegocio
+  3. Configurar .env:
+     DB_CONNECTION=pgsql
+     DB_HOST=127.0.0.1
+     DB_PORT=5432
+     DB_DATABASE=minegocio
+     DB_USERNAME=postgres
+     DB_PASSWORD=tu_password
+
+OPCIÓN B - Cambiar a MySQL:
+  1. Abrir .env y cambiar:
+     DB_CONNECTION=mysql
+     DB_HOST=127.0.0.1
+     DB_PORT=3306
+     DB_DATABASE=minegocio
+     DB_USERNAME=root
+     DB_PASSWORD=
+  2. Crear base de datos: CREATE DATABASE minegocio;
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PASO 2: EJECUTAR MIGRACIONES                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  php artisan config:clear
+  php artisan migrate
+  php artisan db:seed
+
+Esto crea:
+  ✓ Admin: admin@admin.com / admin123
+  ✓ Owner: owner@minegocio.pe / password
+  ✓ Tienda: Mi Negocio Demo (slug: mi-negocio-demo)
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PASO 3: CONFIGURAR DNS LOCAL (WINDOWS)                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Como ADMINISTRADOR, editar:
+  C:\Windows\System32\drivers\etc\hosts
+
+Agregar esta línea:
+  127.0.0.1    mi-negocio-demo.localhost
+
+Guardar y ejecutar:
+  ipconfig /flushdns
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PASO 4: INICIAR SERVIDOR                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Opción 1 - Doble click en:
+  START.bat
+
+Opción 2 - Comando manual:
+  php artisan serve
+
+Debe mostrar:
+  INFO  Server running on [http://127.0.0.1:8000].
+
+═══════════════════════════════════════════════════════════════════════════════
+                          🔑 CREDENCIALES DE ACCESO
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 👑 SUPER ADMIN (Gestión Global)                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ URL:      http://localhost:8000/login                                      │
+│ Email:    admin@admin.com                                                  │
+│ Password: admin123                                                         │
+│ Rol:      admin                                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Después del login, ir a: http://localhost:8000/admin/dashboard            │
+│                                                                             │
+│ Puede:                                                                      │
+│  ✓ Ver todas las tiendas del sistema                                      │
+│  ✓ Activar/desactivar tiendas                                             │
+│  ✓ Gestionar usuarios globales                                            │
+│  ✓ Cambiar planes de suscripción                                          │
+│  ✓ Ver métricas de toda la plataforma                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🏪 OWNER (Dueño de Tienda)                                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ URL:      http://localhost:8000/login                                      │
+│ Email:    owner@minegocio.pe                                               │
+│ Password: password                                                         │
+│ Rol:      owner                                                            │
+│ Tienda:   Mi Negocio Demo (slug: mi-negocio-demo)                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Después del login, ir a: http://localhost:8000/panel/dashboard            │
+│                                                                             │
+│ Puede:                                                                      │
+│  ✓ Gestionar productos de SU tienda                                       │
+│  ✓ Ver y gestionar pedidos                                                │
+│  ✓ Configurar datos de la tienda                                          │
+│  ✓ Crear categorías                                                        │
+│  ✓ Ver reportes y métricas de SU tienda                                   │
+│  ✓ Gestionar comprobantes                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🛍️  TIENDA PÚBLICA (Sin Login Necesario)                                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ URL Subdominio:  http://mi-negocio-demo.localhost:8000                    │
+│ URL Alias:       http://localhost:8000/mi-negocio-demo                    │
+│                  (redirige automáticamente al subdominio)                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Los clientes pueden:                                                        │
+│  ✓ Ver catálogo de productos                                              │
+│  ✓ Agregar productos al carrito                                           │
+│  ✓ Realizar pedidos (sin necesidad de crear cuenta)                       │
+│  ✓ Ver términos y condiciones                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+                              📍 MAPA DE URLs
+═══════════════════════════════════════════════════════════════════════════════
+
+DOMINIO PRINCIPAL (localhost:8000)
+├─ /                              Landing page (público)
+├─ /login                         Iniciar sesión
+├─ /register                      Registrarse
+├─ /{slug}                        Alias redirect (ej: /mi-negocio-demo)
+│
+├─ /admin/*                       [ROL: admin]
+│  ├─ /admin/dashboard            Panel de control admin
+│  ├─ /admin/tiendas              Gestión de tiendas
+│  └─ /admin/usuarios             Gestión de usuarios
+│
+└─ /panel/*                       [ROL: owner]
+   ├─ /panel/dashboard            Panel de control vendedor
+   ├─ /panel/products             Gestión de productos
+   ├─ /panel/orders               Gestión de pedidos
+   ├─ /panel/categories           Gestión de categorías
+   └─ /panel/settings             Configuración de tienda
+
+SUBDOMINIO TIENDA (mi-negocio-demo.localhost:8000)
+├─ /                              Catálogo de productos
+├─ /cart                          Carrito de compras
+├─ /checkout                      Proceso de compra
+├─ /{producto-slug}               Detalle de producto
+├─ /terminos-y-condiciones        Términos legales
+└─ /libro-de-reclamaciones        Libro de reclamaciones
+
+═══════════════════════════════════════════════════════════════════════════════
+                         ✅ VERIFICACIÓN RÁPIDA
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ¿Base de datos funciona?
+   php artisan tinker
+   App\Models\Store::count();
+   → Debe retornar 1 o más
+
+2. ¿Usuarios creados?
+   php artisan tinker
+   App\Models\User::all(['email', 'role']);
+   → Debe mostrar admin@admin.com y owner@minegocio.pe
+
+3. ¿Servidor corriendo?
+   Abrir: http://localhost:8000
+   → Debe mostrar landing page (no 404, no 504)
+
+4. ¿Login funciona?
+   http://localhost:8000/login
+   → Usar credenciales de arriba
+
+═══════════════════════════════════════════════════════════════════════════════
+                            🐛 SOLUCIÓN RÁPIDA
+═══════════════════════════════════════════════════════════════════════════════
+
+ERROR: 504 Gateway Timeout
+└─→ Servidor no está corriendo
+    SOLUCIÓN: php artisan serve
+
+ERROR: could not find driver (pgsql)
+└─→ PHP no tiene extensión PostgreSQL
+    SOLUCIÓN: Cambiar a MySQL en .env (ver arriba)
+
+ERROR: SQLSTATE[HY000] [2002] No connection
+└─→ Base de datos no está corriendo
+    SOLUCIÓN: Iniciar PostgreSQL/MySQL service
+
+ERROR: Tienda no encontrada en subdominio
+└─→ Tienda no existe o está inactiva
+    SOLUCIÓN:
+    php artisan tinker
+    $store = App\Models\Store::where('slug', 'mi-negocio-demo')->first();
+    $store->is_active = true;
+    $store->save();
+
+ERROR: Subdominio no funciona
+└─→ No configurado en hosts
+    SOLUCIÓN:
+    1. Editar hosts como Admin
+    2. ipconfig /flushdns
+    3. Reiniciar navegador
+
+═══════════════════════════════════════════════════════════════════════════════
+                        📚 DOCUMENTACIÓN COMPLETA
+═══════════════════════════════════════════════════════════════════════════════
+
+CREDENCIALES_Y_ACCESO.md      → Guía completa de acceso
+QUICK_VERIFY.md                → Comandos de verificación
+TESTING_GUIDE.md               → Guía de pruebas detallada
+MULTI_TENANT_DOMAINS.md        → Arquitectura técnica
+IMPLEMENTACION_COMPLETADA.md  → Resumen de implementación
+README.md                      → Documentación general
+
+═══════════════════════════════════════════════════════════════════════════════
+                           🎯 RESUMEN ULTRA RÁPIDO
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Configurar BD en .env
+2. php artisan migrate && php artisan db:seed
+3. Agregar "127.0.0.1 mi-negocio-demo.localhost" en hosts
+4. php artisan serve (o doble click en START.bat)
+5. Abrir http://localhost:8000
+6. Login: admin@admin.com / admin123
+
+¡LISTO! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════
